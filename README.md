@@ -98,7 +98,7 @@
 |------|-----------|----------|
 | **OpenAI** | Codex | 풀스택 코딩, 백그라운드 컴퓨터 사용, 병렬 에이전트, 장기 스케줄링 |
 | **Anthropic** | Claude Code | CLI 에이전트, MCP 프로토콜, 멀티에이전트 워크플로, IDE 통합 |
-| **Google** | Jules | GitHub 연동 PR 작성·리뷰, Gemini 기반 |
+| **Google** | ~~Jules~~ → Antigravity | ⚠️ 2026.12.31 종료 예정 (읽기전용), Antigravity로 기술 통합 |
 | **GitHub** | Copilot Agent Mode | VS Code·JetBrains 통합, 자율 코드 수정 |
 | **Cursor** | Cursor Agent | AI 네이티브 IDE, 코드베이스 전체 이해 |
 
