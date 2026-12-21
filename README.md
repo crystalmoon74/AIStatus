@@ -18,24 +18,26 @@
 
 | 회사 | 모델명 | 유형 | 특징 |
 |------|--------|------|------|
-| **OpenAI** | GPT-5.6 Sol | LLM | 최신 플래그십, 멀티모달 (텍스트·이미지·코드) |
+| **OpenAI** | GPT-6.3 Astra 🆕 | LLM | 최신 플래그십 (2026.12.11), GPT-6 Astra 계열 (Sol·Luna 변형) |
 | **OpenAI** | o3 / o4-mini | Reasoning | 추론 특화 (수학·과학·코딩) |
-| **Anthropic** | Claude Opus 4.6 🆕 | LLM | 최고 성능, 에이전트 최적화, 장시간 자율 작업 |
-| **Anthropic** | Claude Fable 5.2 | LLM | 창의적 작업 특화 (글쓰기, 콘텐츠 생성) |
-| **Anthropic** | Sonnet 5.5 / Haiku 5.5 | LLM | 성능-비용 균형 / 경량 고속 |
-| **Google** | Gemini 2.5 Pro / Flash | LLM | 100만 토큰 컨텍스트, 네이티브 멀티모달 |
-| **xAI** | Grok 4.6 🆕 | LLM | 장시간 에이전트·코딩 특화, X 실시간 데이터 |
+| **Anthropic** | Mythos 5.2 / Fable 5.2 🆕 | LLM | 최고 성능 (2026.11.09), Mythos: 사이버보안, Fable: 창의적 작업 |
+| **Anthropic** | Opus 5.5 / Opus 4.6 | LLM | 코딩·지식 작업 추천, Opus 5.5: 일상 최적화 / 4.6: 에이전트 특화 |
+| **Anthropic** | Sonnet 5.5 / Haiku 5.5 | LLM | 성능-비용 균형 (2026.09) / 경량 고속 (2026.10) |
+| **Google** | Gemini 3.5 Pro / Flash 🆕 | LLM | 2026.05 I/O 발표, Flash가 Gemini 앱 기본 모델 |
+| **SpaceXAI** | Grok 4.7 🆕 | LLM | 최신 플래그십 (2026.09.21), xAI→SpaceXAI 사명 변경 |
 | **Meta** | Llama 4 Scout / Maverick 🔓 | LLM | 오픈웨이트, MoE 아키텍처 |
-| **Amazon** | Nova 2 Pro / Omni | LLM | AWS Bedrock 연동, 엔터프라이즈 |
+| **Meta** | Muse Glimmer 🔓🆕 | LLM | 오픈웨이트 (2026.08.10), 비Llama 계열 신규 모델 |
+| **Amazon** | Nova 2.5 Sonic 🆕 | LLM | 최신 (2026.10.05), Nova Canvas/Reel은 2026.09 EOL |
 | **Apple** | Apple Intelligence (AFM) | On-device | 온디바이스 AI, 개인정보 보호 중심 |
 
 ### 🇨🇳 중국
 
 | 회사 | 모델명 | 유형 | 특징 |
 |------|--------|------|------|
-| **DeepSeek** | V4 / V4.1-Flash 🔓 | LLM | 고효율 추론, 초저가 API, 오픈소스 |
-| **Alibaba** | Qwen 3.7 / 3.8 🔓 | LLM | 오픈웨이트 최대 생태계, 다양한 사이즈 |
-| **Moonshot AI** | Kimi K3 / K3.1 Pro | LLM | 멀티에이전트, 최대 100개 하위 에이전트 병렬 |
+| **DeepSeek** | V4.1-Flash 🔓🆕 | LLM | 최신 (2026.12.14), V4 Pro 포함, 고효율 추론, 초저가 API |
+| **Alibaba** | Qwen4-Max 🆕 | LLM | 최신 플래그십 (2026.11.16), 텍스트·이미지·비디오, 복잡 추론 |
+| **Alibaba** | Qwen 3.8-Max 🔓 | LLM | 2.4조 파라미터 (2026.07), 오픈웨이트 최대 생태계 |
+| **Moonshot AI** | Kimi K3 🔓🆕 | LLM | 세계 최대 오픈소스 (2.8T 파라미터, 2026.07), Agent Swarm |
 | **Zhipu AI** | GLM-4 | LLM | 에이전트 코딩 특화 |
 | **ByteDance** | Doubao | LLM | 멀티모달, 중국 내 대중 서비스 |
 
@@ -43,18 +45,18 @@
 
 | 회사 | 모델명 | 유형 | 특징 |
 |------|--------|------|------|
-| **네이버** | HyperCLOVA X Think | LLM | 한국어 최적화 추론, 네이버 서비스 통합 |
-| **카카오** | Kanana 🆕 | LLM | 카카오톡 에이전트 기반, 모두의AI 참여 |
-| **LG AI연구원** | K-EXAONE 🔓 | LLM | 엔터프라이즈 특화, 오픈웨이트 |
-| **삼성** | Samsung Gauss | On-device | 갤럭시 온디바이스 AI (Galaxy AI) |
-| **SK텔레콤** | A.X K1 / K2 | LLM | 독파모 인증, 모두의AI 에이닷올 기반 |
-| **업스테이지** | Solar 🔓 | LLM | 문서 처리 특화 경량 모델 |
+| **네이버** | HyperCLOVA X SEED 🆕 | LLM | 옴니모달 (SEED 8B Omni / 32B Think / 4B), 독파모 프로젝트 |
+| **카카오** | Kanana-2 🔓🆕 | LLM | 에이전틱 AI 최적화, Kanana-2-o-1.3b 옴니모달 (2026.12) |
+| **LG AI연구원** | K-EXAONE 2.5 / EXAONE 4.5 🔓 | LLM | K-EXAONE 2.5 (750B, 2026.11) / EXAONE 4.5 멀티모달 (2026.04) |
+| **삼성** | Samsung Gauss 2 | On-device | 갤럭시 S26, 14개 언어, 1.5~3배 성능 향상, 외부 AI 병행 |
+| **SK텔레콤** | A.X K2 🆕 | LLM | 독파모 인증 (2026.07.29), IMO 금메달급 수학 추론 성능 |
+| **업스테이지** | Solar Pro 4 / Open 2 🔓 | LLM | Pro 4: 플래그십 추론 / Open 2: 250B MoE, 100만 토큰 |
 
 ### 🇫🇷 프랑스 / 기타
 
 | 회사 | 국가 | 모델명 | 유형 | 특징 |
 |------|------|--------|------|------|
-| **Mistral AI** | 🇫🇷 | Mistral Large / Medium 🔓 | LLM | 유럽 대표 오픈소스 모델 |
+| **Mistral AI** | 🇫🇷 | Mistral Large 4 / Medium 3.5 🔓 | LLM | Large 4 (2026.10) / Medium 3.5 (2026.04), Voxtral 3·OCR 4.1 |
 | **G42 / TII** | 🇦🇪 | Falcon 3 🔓 | LLM | 아랍어 특화, UAE 주도 |
 | **Preferred Networks** | 🇯🇵 | PLaMo | LLM | 일본어 특화 |
 
@@ -69,11 +71,11 @@
 | 회사 | 국가 | 서비스명 | 출시 | 기반 모델 | 주요 특징 |
 |------|------|---------|------|----------|----------|
 | **Meta** | 🇺🇸 | Muse 🆕 | 2026.09 | Llama 4 | 소비자 AI 비서, 모바일 차트 1위, 소셜미디어 연동 |
-| **OpenAI** | 🇺🇸 | Dots 🆕 | 2026.09 | GPT-6 Astra | 상시 작동, 전용 클라우드 VM, 4,000+ 앱 연동, 아바타 커스텀 |
+| **OpenAI** | 🇺🇸 | Dots 🆕 | 2026.09 | GPT-6.3 Astra | 상시 작동, 전용 클라우드 VM, 4,000+ 앱 연동, 아바타 커스텀 |
 | **Anthropic** | 🇺🇸 | Claude Duet 🆕 | 2026.10 | Claude Opus 5.5 | 프로페셔널 AI 비서 (연구 프리뷰), 선제적 작업 준비, 행동 전 승인 |
-| **Google** | 🇺🇸 | Gemini Spark 🆕 | 2026.05 | Gemini 2.5 | Google Workspace 연동 (Gmail·Docs·Slides 자동 처리) |
+| **Google** | 🇺🇸 | Gemini Spark 🆕 | 2026.05 | Gemini 3.5 | Google Workspace 연동 (Gmail·Docs·Slides 자동 처리) |
 | **Microsoft** | 🇺🇸 | Copilot Cowork 🆕 | 2026.06 | Claude (Anthropic) | 장기 업무 에이전트, Office 365 연동, 엔터프라이즈 |
-| **xAI** | 🇺🇸 | Grok Bot | 2026 | Grok 4.6 | 전용 클라우드 VM, 브라우징·도구 실행, X 데이터 연동 |
+| **SpaceXAI** | 🇺🇸 | Grok Bot | 2026 | Grok 4.7 | 전용 클라우드 VM, 브라우징·도구 실행, X 데이터 연동 |
 | **Pickle Inc.** | 🇰🇷 | 피클 (Pickle) 🆕 | 2026.10 | - | 전화 대행·예약·주문, 11월 54만 DL (19배 성장) |
 | **SKT/KT/카카오** | 🇰🇷 | 모두의 AI 🆕 | 2026.12 | 국산 모델 | 전 국민 무료, 전화·문자·카톡·TV, 7개 생활영역 |
 
@@ -157,7 +159,7 @@
 ## 6. 국가별 AI 생태계 요약
 
 ```
-🇺🇸 미국    — OpenAI, Anthropic, Google, Microsoft, xAI, Meta, Amazon, Apple
+🇺🇸 미국    — OpenAI, Anthropic, Google, Microsoft, SpaceXAI, Meta, Amazon, Apple
 🇨🇳 중국    — DeepSeek, Alibaba(Qwen), Moonshot(Kimi), Zhipu(GLM), ByteDance(Doubao)
 🇰🇷 한국    — 네이버, 카카오, SK텔레콤, KT, LG AI연구원, 삼성, 업스테이지
 🇫🇷 프랑스  — Mistral AI
