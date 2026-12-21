@@ -62,20 +62,33 @@
 
 ---
 
-## 2. AI 에이전트
+## 2. AI 개인비서 (Always-on AI Assistant) 🆕
 
-### 범용 에이전트
+> 기존 챗봇과 달리 **상시 백그라운드에서 작동**하며, 전용 클라우드 컴퓨터에서 웹 브라우징·앱 연동·전화 대행 등 **실제 업무를 자율적으로 수행**하는 차세대 AI 에이전트. 2026년 하반기 각 사가 경쟁적으로 출시.
+
+| 회사 | 국가 | 서비스명 | 출시 | 기반 모델 | 주요 특징 |
+|------|------|---------|------|----------|----------|
+| **Meta** | 🇺🇸 | Muse 🆕 | 2026.09 | Llama 4 | 소비자 AI 비서, 모바일 차트 1위, 소셜미디어 연동 |
+| **OpenAI** | 🇺🇸 | Dots 🆕 | 2026.09 | GPT-6 Astra | 상시 작동, 전용 클라우드 VM, 4,000+ 앱 연동, 아바타 커스텀 |
+| **Anthropic** | 🇺🇸 | Claude Duet 🆕 | 2026.10 | Claude Opus 5.5 | 프로페셔널 AI 비서 (연구 프리뷰), 선제적 작업 준비, 행동 전 승인 |
+| **Google** | 🇺🇸 | Gemini Spark 🆕 | 2026.05 | Gemini 2.5 | Google Workspace 연동 (Gmail·Docs·Slides 자동 처리) |
+| **Microsoft** | 🇺🇸 | Copilot Cowork 🆕 | 2026.06 | Claude (Anthropic) | 장기 업무 에이전트, Office 365 연동, 엔터프라이즈 |
+| **xAI** | 🇺🇸 | Grok Bot | 2026 | Grok 4.6 | 전용 클라우드 VM, 브라우징·도구 실행, X 데이터 연동 |
+| **Pickle Inc.** | 🇰🇷 | 피클 (Pickle) 🆕 | 2026.10 | - | 전화 대행·예약·주문, 11월 54만 DL (19배 성장) |
+| **SKT/KT/카카오** | 🇰🇷 | 모두의 AI 🆕 | 2026.12 | 국산 모델 | 전 국민 무료, 전화·문자·카톡·TV, 7개 생활영역 |
+
+---
+
+## 3. AI 에이전트
+
+### 플랫폼 에이전트
 
 | 회사 | 국가 | 에이전트명 | 상태 | 주요 기능 |
 |------|------|-----------|------|----------|
 | **OpenAI** | 🇺🇸 | Operator | Active | 웹 브라우징 에이전트 (예약·주문 대행) |
-| **Google** | 🇺🇸 | Gemini Spark 🆕 | Active | 개인 비서 (Gmail·Docs·Slides 연동) |
 | **Google** | 🇺🇸 | Project Mariner | ⛔ 종료 | 2026.05 종료, 기능 Gemini로 통합 |
 | **Google** | 🇺🇸 | Project Astra | Research | 멀티모달 비서 (카메라·음성·안경형) |
-| **Microsoft** | 🇺🇸 | Copilot Cowork 🆕 | Active | 장기 업무 에이전트 (Anthropic 모델 기반) |
 | **Microsoft** | 🇺🇸 | Copilot Studio | Active | 엔터프라이즈 에이전트 빌더 |
-| **xAI** | 🇺🇸 | Grok Bot | Active | 클라우드 VM 기반 브라우징·도구 실행 |
-| **Meta** | 🇺🇸 | Muse 🆕 | Active | 소비자 에이전트 (2026.09~ 모바일) |
 
 ### 코딩 에이전트
 
@@ -122,7 +135,7 @@
 
 ---
 
-## 4. AI 에이전트 프레임워크 / 하네스
+## 5. AI 에이전트 프레임워크 / 하네스
 
 | 프레임워크 | 제공사 | 상태 | 특징 | 적합 용도 |
 |-----------|--------|------|------|----------|
@@ -141,7 +154,7 @@
 
 ---
 
-## 5. 국가별 AI 생태계 요약
+## 6. 국가별 AI 생태계 요약
 
 ```
 🇺🇸 미국    — OpenAI, Anthropic, Google, Microsoft, xAI, Meta, Amazon, Apple

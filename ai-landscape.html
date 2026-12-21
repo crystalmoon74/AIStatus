@@ -84,6 +84,7 @@ tbody tr.highlight{background:rgba(255,107,157,.06)}
 
 <div class="tabs" role="tablist">
   <button class="tab active" data-tab="models" role="tab">AI 모델</button>
+  <button class="tab" data-tab="assistants" role="tab">AI 개인비서</button>
   <button class="tab" data-tab="agents" role="tab">AI 에이전트</button>
   <button class="tab" data-tab="frameworks" role="tab">프레임워크 / 하네스</button>
   <button class="tab" data-tab="korea" role="tab">모두의 AI</button>
@@ -143,6 +144,36 @@ tbody tr.highlight{background:rgba(255,107,157,.06)}
   </div>
 </div>
 
+<!-- ============ AI PERSONAL ASSISTANTS ============ -->
+<div class="panel" id="assistants">
+  <div class="highlight-card" style="border-color:rgba(108,123,247,.3);background:linear-gradient(135deg,rgba(108,123,247,.08),rgba(34,211,238,.08))">
+    <h3 style="color:var(--accent)">Always-on AI 개인비서란?</h3>
+    <p>기존 챗봇과 달리 <strong>상시 백그라운드에서 작동</strong>하며, 전용 클라우드 컴퓨터에서 웹 브라우징·앱 연동·전화 대행 등 <strong>실제 업무를 자율적으로 수행</strong>하는 차세대 AI 에이전트입니다. 2026년 하반기 각 사가 경쟁적으로 출시했습니다.</p>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" data-country="all">전체</button>
+    <button class="filter-btn" data-country="us">미국</button>
+    <button class="filter-btn" data-country="kr">한국</button>
+  </div>
+
+  <div class="scroll-wrap">
+  <table>
+    <thead><tr><th>국가</th><th>회사</th><th>서비스명</th><th>출시</th><th>기반 모델</th><th>주요 특징</th></tr></thead>
+    <tbody>
+      <tr data-c="us"><td><span class="flag">🇺🇸</span></td><td class="company">Meta</td><td>Muse <span class="badge badge-new">NEW</span></td><td>2026.09</td><td>Llama 4</td><td>소비자 AI 비서, 모바일 차트 1위<div class="desc">일상 업무 대행, 소셜미디어 연동</div></td></tr>
+      <tr data-c="us"><td><span class="flag">🇺🇸</span></td><td class="company">OpenAI</td><td>Dots <span class="badge badge-new">NEW</span></td><td>2026.09</td><td>GPT-6 Astra</td><td>상시 작동 에이전트, 전용 클라우드 VM<div class="desc">4,000+ 앱 연동, 아바타 커스텀, 팀 협업 (Slack·Teams)</div></td></tr>
+      <tr data-c="us"><td><span class="flag">🇺🇸</span></td><td class="company">Anthropic</td><td>Claude Duet <span class="badge badge-new">NEW</span></td><td>2026.10</td><td>Claude Opus 5.5</td><td>프로페셔널 AI 비서 (연구 프리뷰)<div class="desc">백그라운드 모니터링, 선제적 작업 준비, 행동 전 승인 요청</div></td></tr>
+      <tr data-c="us"><td><span class="flag">🇺🇸</span></td><td class="company">Google</td><td>Gemini Spark <span class="badge badge-new">NEW</span></td><td>2026.05</td><td>Gemini 2.5</td><td>Google 워크스페이스 연동 개인비서<div class="desc">Gmail·Docs·Slides 자동 처리</div></td></tr>
+      <tr data-c="us"><td><span class="flag">🇺🇸</span></td><td class="company">Microsoft</td><td>Copilot Cowork <span class="badge badge-new">NEW</span></td><td>2026.06</td><td>Claude (Anthropic)</td><td>장기 업무 에이전트<div class="desc">Office 365 연동, 엔터프라이즈</div></td></tr>
+      <tr data-c="us"><td><span class="flag">🇺🇸</span></td><td class="company">xAI</td><td>Grok Bot</td><td>2026</td><td>Grok 4.6</td><td>전용 클라우드 VM 에이전트<div class="desc">브라우징·도구 실행, X 데이터 연동</div></td></tr>
+      <tr data-c="kr" class="highlight"><td><span class="flag">🇰🇷</span></td><td class="company">Pickle Inc.</td><td>피클 (Pickle) <span class="badge badge-new">NEW</span></td><td>2026.10</td><td>-</td><td>전화 대행·예약·주문 AI 비서<div class="desc">11월 54만 DL (19배 성장), 전화 대신 걸기 핵심 기능</div></td></tr>
+      <tr data-c="kr" class="highlight"><td><span class="flag">🇰🇷</span></td><td class="company">SKT / KT / 카카오</td><td>모두의 AI <span class="badge badge-gov">정부사업</span></td><td>2026.12</td><td>국산 모델</td><td>전 국민 무료 AI 비서<div class="desc">전화·문자·카톡·TV, 7개 생활영역 에이전트</div></td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
 <!-- ============ AI AGENTS ============ -->
 <div class="panel" id="agents">
   <div class="filter-bar">
@@ -152,20 +183,16 @@ tbody tr.highlight{background:rgba(255,107,157,.06)}
     <button class="filter-btn" data-country="kr">한국</button>
   </div>
 
-  <h3 class="section-title">범용 AI 에이전트</h3>
-  <p class="section-sub">일반 사용자 대상, 웹 브라우징·작업 자동화·일상 업무 처리</p>
+  <h3 class="section-title">플랫폼 에이전트</h3>
+  <p class="section-sub">특정 플랫폼 내 작업 자동화 · 엔터프라이즈 에이전트 빌더</p>
   <div class="scroll-wrap">
   <table>
     <thead><tr><th>국가</th><th>회사</th><th>에이전트명</th><th>상태</th><th>주요 기능</th></tr></thead>
     <tbody>
       <tr data-c="us"><td><span class="flag">🇺🇸</span></td><td class="company">OpenAI</td><td>Operator</td><td><span class="badge badge-agent">Active</span></td><td>웹 브라우징 에이전트<div class="desc">사용자 대신 웹사이트 탐색·주문·예약 수행</div></td></tr>
-      <tr data-c="us"><td><span class="flag">🇺🇸</span></td><td class="company">Google</td><td>Gemini Spark <span class="badge badge-new">NEW</span></td><td><span class="badge badge-agent">Active</span></td><td>개인 비서 에이전트 (2026.05~)<div class="desc">Gmail, Docs, Slides 연동 개인 업무 처리</div></td></tr>
       <tr data-c="us"><td><span class="flag">🇺🇸</span></td><td class="company">Google</td><td>Project Mariner</td><td><span class="badge badge-deprecated">종료</span></td><td>브라우저 에이전트 (2026.05 종료)<div class="desc">웹 탐색·조작 에이전트 → 기능 Gemini로 통합</div></td></tr>
       <tr data-c="us"><td><span class="flag">🇺🇸</span></td><td class="company">Google</td><td>Project Astra</td><td><span class="badge badge-agent">Research</span></td><td>멀티모달 AI 비서 (연구 단계)<div class="desc">카메라·음성 실시간 인식, 안경형 디바이스</div></td></tr>
-      <tr data-c="us"><td><span class="flag">🇺🇸</span></td><td class="company">Microsoft</td><td>Copilot Cowork <span class="badge badge-new">NEW</span></td><td><span class="badge badge-agent">Active</span></td><td>장기 업무 에이전트 (2026.06~, 글로벌)<div class="desc">Anthropic 모델 기반, Office 365 연동</div></td></tr>
       <tr data-c="us"><td><span class="flag">🇺🇸</span></td><td class="company">Microsoft</td><td>Copilot Studio</td><td><span class="badge badge-agent">Active</span></td><td>엔터프라이즈 에이전트 빌더<div class="desc">커스텀 에이전트 생성·배포 플랫폼</div></td></tr>
-      <tr data-c="us"><td><span class="flag">🇺🇸</span></td><td class="company">xAI</td><td>Grok Bot</td><td><span class="badge badge-agent">Active</span></td><td>클라우드 컴퓨터 에이전트<div class="desc">전용 클라우드 VM에서 브라우징·도구 실행</div></td></tr>
-      <tr data-c="us"><td><span class="flag">🇺🇸</span></td><td class="company">Meta</td><td>Muse <span class="badge badge-new">NEW</span></td><td><span class="badge badge-agent">Active</span></td><td>소비자 에이전트 (2026.09~)<div class="desc">모바일 앱 차트 상위, 일상 도우미</div></td></tr>
     </tbody>
   </table>
   </div>
