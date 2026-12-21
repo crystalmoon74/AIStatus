@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Agent & Model Landscape 2026</title>
+<meta name="claude:search" content="AI 모델, 에이전트, 프레임워크 현황을 회사별·국가별·목적별로 정리한 대시보드. OpenAI, Google, Anthropic, xAI, Meta, 한국 모두의AI, 중국 DeepSeek 등 글로벌 AI 생태계 한눈에 보기. AI agent harness framework comparison.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0f1117;--surface:#1a1d27;--surface2:#242836;--border:#2d3248;--text:#e4e6f0;--text2:#9196ab;--accent:#6c7bf7;--accent2:#5a68e0;--green:#34d399;--orange:#f59e0b;--red:#f87171;--blue:#60a5fa;--purple:#a78bfa;--pink:#f472b6;--cyan:#22d3ee;--kr:#ff6b9d}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+.container{max-width:1200px;margin:0 auto;padding:24px 20px}
+header{text-align:center;padding:40px 0 32px}
+header h1{font-size:2rem;font-weight:700;background:linear-gradient(135deg,var(--accent),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+header p{color:var(--text2);font-size:.95rem}
+.updated{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:6px 14px;font-size:.8rem;color:var(--green);margin-top:12px}
+.updated::before{content:'';width:8px;height:8px;background:var(--green);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+.tabs{display:flex;gap:4px;background:var(--surface);border-radius:12px;padding:4px;margin-bottom:28px;overflow-x:auto}
+.tab{flex:1;padding:12px 16px;border:none;background:none;color:var(--text2);font-size:.9rem;font-weight:500;cursor:pointer;border-radius:8px;transition:all .2s;white-space:nowrap;min-width:fit-content}
+.tab:hover{color:var(--text);background:var(--surface2)}
+.tab.active{background:var(--accent);color:#fff}
+
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.filter-btn{padding:6px 14px;border:1px solid var(--border);background:var(--surface);color:var(--text2);border-radius:20px;font-size:.8rem;cursor:pointer;transition:all .2s}
+.filter-btn:hover,.filter-btn.active{border-color:var(--accent);color:var(--accent);background:rgba(108,123,247,.1)}
+
+.panel{display:none}
+.panel.active{display:block}
+
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--surface);border-radius:12px;overflow:hidden;border:1px solid var(--border)}
+thead th{background:var(--surface2);padding:14px 16px;text-align:left;font-weight:600;font-size:.85rem;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--border)}
+tbody td{padding:12px 16px;border-bottom:1px solid var(--border);font-size:.9rem;vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(108,123,247,.04)}
+tbody tr.highlight{background:rgba(255,107,157,.06)}
+
+.flag{font-size:1.1rem;margin-right:4px}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+.badge-model{background:rgba(96,165,250,.15);color:var(--blue)}
+.badge-agent{background:rgba(52,211,153,.15);color:var(--green)}
+.badge-framework{background:rgba(167,139,250,.15);color:var(--purple)}
+.badge-new{background:rgba(244,114,182,.15);color:var(--pink)}
+.badge-gov{background:rgba(255,107,157,.15);color:var(--kr)}
+.badge-deprecated{background:rgba(248,113,113,.15);color:var(--red)}
+.badge-open{background:rgba(34,211,238,.15);color:var(--cyan)}
+
+.company{font-weight:600;color:var(--text)}
+.desc{color:var(--text2);font-size:.85rem;margin-top:2px}
+
+.section-title{font-size:1.3rem;font-weight:700;margin:32px 0 16px;padding-left:12px;border-left:3px solid var(--accent)}
+.section-sub{font-size:.9rem;color:var(--text2);margin:-12px 0 16px 15px}
+
+.highlight-card{background:linear-gradient(135deg,rgba(255,107,157,.08),rgba(108,123,247,.08));border:1px solid rgba(255,107,157,.2);border-radius:12px;padding:20px 24px;margin-bottom:24px}
+.highlight-card h3{color:var(--kr);font-size:1.1rem;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.highlight-card p{color:var(--text2);font-size:.9rem;line-height:1.7}
+.highlight-card .services{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.highlight-card .svc{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 14px;font-size:.85rem}
+.highlight-card .svc strong{color:var(--text);display:block;margin-bottom:2px}
+.highlight-card .svc span{color:var(--text2);font-size:.8rem}
+
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin:20px 0;padding:12px 16px;background:var(--surface);border-radius:8px;border:1px solid var(--border)}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:.8rem;color:var(--text2)}
+
+.scroll-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+@media(max-width:768px){
+  header h1{font-size:1.5rem}
+  .tabs{gap:2px;padding:3px}
+  .tab{padding:10px 12px;font-size:.82rem}
+  .container{padding:16px 12px}
+  thead th,tbody td{padding:10px 12px;font-size:.82rem}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <h1>AI Agent & Model Landscape 2026</h1>
+  <p>글로벌 AI 모델 · 에이전트 · 프레임워크 현황 — 회사별 · 국가별 · 목적별 정리</p>
+  <div class="updated">2026년 12월 21일 업데이트</div>
+</header>
+
+<div class="tabs" role="tablist">
+  <button class="tab active" data-tab="models" role="tab">AI 모델</button>
+  <button class="tab" data-tab="agents" role="tab">AI 에이전트</button>
+  <button class="tab" data-tab="frameworks" role="tab">프레임워크 / 하네스</button>
+  <button class="tab" data-tab="korea" role="tab">모두의 AI</button>
+</div>
+
+<!-- ============ AI MODELS ============ -->
+<div class="panel active" id="models">
+  <div class="filter-bar">
+    <button class="filter-btn active" data-country="all">전체</button>
+    <button class="filter-btn" data-country="us">미국</button>
+    <button class="filter-btn" data-country="cn">중국</button>
+    <button class="filter-btn" data-country="kr">한국</button>
+    <button class="filter-btn" data-country="fr">프랑스</button>
+    <button class="filter-btn" data-country="other">기타</button>
+  </div>
+
+  <div class="legend">
+    <span class="legend-item"><span class="badge badge-new">NEW</span> 최신 출시</span>
+    <span class="legend-item"><span class="badge badge-open">OPEN</span> 오픈소스/오픈웨이트</span>
+    <span class="legend-item"><span class="badge badge-deprecated">EOL</span> 지원 종료</span>
+  </div>
+
+  <div class="scroll-wrap">
+  <table>
+    <thead><tr><th>국가</th><th>회사</th><th>모델명</th><th>유형</th><th>주요 특징</th></tr></thead>
+    <tbody>
+      <tr data-c="us"><td><span class="flag">🇺🇸</span></td><td class="company">OpenAI</td><td>GPT-5.6 Sol</td><td><span class="badge badge-model">LLM</span></td><td>최신 플래그십 모델, 멀티모달<div class="desc">텍스트·이미지·코드 통합 처리</div></td></tr>
+      <tr data-c="us"><td><span class="flag">🇺🇸</span></td><td class="company">OpenAI</td><td>o3 / o4-mini</td><td><span class="badge badge-model">Reasoning</span></td><td>추론 특화 모델<div class="desc">복잡한 수학·과학·코딩 문제 해결</div></td></tr>
+      <tr data-c="us"><td><span class="flag">🇺🇸</span></td><td class="company">Anthropic</td><td>Claude Opus 4.6 <span class="badge badge-new">NEW</span></td><td><span class="badge badge-model">LLM</span></td><td>최고 성능 모델, 에이전트 최적화<div class="desc">장시간 자율 작업, 코딩, 분석</div></td></tr>
+      <tr data-c="us"><td><span class="flag">🇺🇸</span></td><td class="company">Anthropic</td><td>Claude Fable 5.2</td><td><span class="badge badge-model">LLM</span></td><td>창의적 작업 특화<div class="desc">글쓰기, 스토리텔링, 콘텐츠 생성</div></td></tr>
+      <tr data-c="us"><td><span class="flag">🇺🇸</span></td><td class="company">Anthropic</td><td>Sonnet 5.5 / Haiku 5.5</td><td><span class="badge badge-model">LLM</span></td><td>성능-비용 균형 / 경량 고속 모델<div class="desc">일상 업무용, API 호출 최적화</div></td></tr>
+      <tr data-c="us"><td><span class="flag">🇺🇸</span></td><td class="company">Google</td><td>Gemini 2.5 Pro / Flash</td><td><span class="badge badge-model">LLM</span></td><td>멀티모달 플래그십<div class="desc">100만 토큰 컨텍스트, 네이티브 멀티모달</div></td></tr>
+      <tr data-c="us"><td><span class="flag">🇺🇸</span></td><td class="company">xAI</td><td>Grok 4.6 <span class="badge badge-new">NEW</span></td><td><span class="badge badge-model">LLM</span></td><td>장시간 에이전트·코딩 특화<div class="desc">X(Twitter) 실시간 데이터 연동</div></td></tr>
+      <tr data-c="us"><td><span class="flag">🇺🇸</span></td><td class="company">Meta</td><td>Llama 4 Scout / Maverick <span class="badge badge-open">OPEN</span></td><td><span class="badge badge-model">LLM</span></td><td>오픈웨이트 멀티모달<div class="desc">MoE 아키텍처, 커뮤니티 생태계</div></td></tr>
+      <tr data-c="us"><td><span class="flag">🇺🇸</span></td><td class="company">Amazon</td><td>Nova 2 Pro / Omni</td><td><span class="badge badge-model">LLM</span></td><td>AWS Bedrock 연동<div class="desc">엔터프라이즈 워크로드 최적화</div></td></tr>
+      <tr data-c="us"><td><span class="flag">🇺🇸</span></td><td class="company">Apple</td><td>Apple Intelligence (AFM)</td><td><span class="badge badge-model">On-device</span></td><td>온디바이스 AI<div class="desc">iPhone·Mac 내장, 개인정보 보호 중심</div></td></tr>
+
+      <tr data-c="cn"><td><span class="flag">🇨🇳</span></td><td class="company">DeepSeek</td><td>DeepSeek V4 / V4.1-Flash <span class="badge badge-open">OPEN</span></td><td><span class="badge badge-model">LLM</span></td><td>고효율 추론, 초저가 API<div class="desc">R1 추론 모델과 함께 오픈소스 생태계 주도</div></td></tr>
+      <tr data-c="cn"><td><span class="flag">🇨🇳</span></td><td class="company">Alibaba</td><td>Qwen 3.7 / 3.8 <span class="badge badge-open">OPEN</span></td><td><span class="badge badge-model">LLM</span></td><td>오픈웨이트 최대 생태계<div class="desc">다양한 모델 사이즈, 글로벌 커뮤니티</div></td></tr>
+      <tr data-c="cn"><td><span class="flag">🇨🇳</span></td><td class="company">Moonshot AI</td><td>Kimi K3 / K3.1 Pro</td><td><span class="badge badge-model">LLM</span></td><td>장문 처리 · 멀티에이전트<div class="desc">최대 100개 하위 에이전트 병렬 실행</div></td></tr>
+      <tr data-c="cn"><td><span class="flag">🇨🇳</span></td><td class="company">Zhipu AI</td><td>GLM-4</td><td><span class="badge badge-model">LLM</span></td><td>에이전트 코딩 특화<div class="desc">중국 엔터프라이즈 시장 주력</div></td></tr>
+      <tr data-c="cn"><td><span class="flag">🇨🇳</span></td><td class="company">ByteDance</td><td>Doubao</td><td><span class="badge badge-model">LLM</span></td><td>틱톡 모회사의 AI 모델<div class="desc">멀티모달, 중국 내 대중 서비스</div></td></tr>
+
+      <tr data-c="kr" class="highlight"><td><span class="flag">🇰🇷</span></td><td class="company">네이버</td><td>HyperCLOVA X Think</td><td><span class="badge badge-model">LLM</span></td><td>한국어 최적화 추론 모델<div class="desc">네이버 서비스 전반 통합, 쇼핑·검색 에이전트</div></td></tr>
+      <tr data-c="kr" class="highlight"><td><span class="flag">🇰🇷</span></td><td class="company">카카오</td><td>Kanana</td><td><span class="badge badge-model">LLM</span> <span class="badge badge-new">NEW</span></td><td>카카오 자체 AI 모델<div class="desc">카카오톡 에이전트 기반, 모두의AI 참여</div></td></tr>
+      <tr data-c="kr" class="highlight"><td><span class="flag">🇰🇷</span></td><td class="company">LG AI연구원</td><td>K-EXAONE</td><td><span class="badge badge-model">LLM</span> <span class="badge badge-open">OPEN</span></td><td>엔터프라이즈 특화 한국어 모델<div class="desc">LG 그룹 전반 AI 적용</div></td></tr>
+      <tr data-c="kr" class="highlight"><td><span class="flag">🇰🇷</span></td><td class="company">삼성</td><td>Samsung Gauss</td><td><span class="badge badge-model">On-device</span></td><td>삼성 갤럭시 온디바이스 AI<div class="desc">Galaxy AI 기능 구동</div></td></tr>
+      <tr data-c="kr" class="highlight"><td><span class="flag">🇰🇷</span></td><td class="company">SK텔레콤</td><td>A.X K1 / K2</td><td><span class="badge badge-model">LLM</span></td><td>통신 특화 AI 모델<div class="desc">독파모 인증, 모두의AI 에이닷올 기반</div></td></tr>
+      <tr data-c="kr" class="highlight"><td><span class="flag">🇰🇷</span></td><td class="company">업스테이지</td><td>Solar</td><td><span class="badge badge-model">LLM</span> <span class="badge badge-open">OPEN</span></td><td>문서 처리 특화 경량 모델<div class="desc">Document AI, KT 모두의AI 컨소시엄</div></td></tr>
+
+      <tr data-c="fr"><td><span class="flag">🇫🇷</span></td><td class="company">Mistral AI</td><td>Mistral Large / Medium <span class="badge badge-open">OPEN</span></td><td><span class="badge badge-model">LLM</span></td><td>유럽 대표 오픈소스 모델<div class="desc">다국어, 코딩, 추론 성능</div></td></tr>
+
+      <tr data-c="other"><td><span class="flag">🇦🇪</span></td><td class="company">G42 / TII</td><td>Falcon 3</td><td><span class="badge badge-model">LLM</span> <span class="badge badge-open">OPEN</span></td><td>UAE 주도 오픈소스 모델<div class="desc">아랍어 특화, 중동 AI 생태계</div></td></tr>
+      <tr data-c="other"><td><span class="flag">🇯🇵</span></td><td class="company">Preferred Networks</td><td>PLaMo</td><td><span class="badge badge-model">LLM</span></td><td>일본어 특화 모델<div class="desc">일본 정부 AI 프로젝트 참여</div></td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<!-- ============ AI AGENTS ============ -->
+<div class="panel" id="agents">
+  <div class="filter-bar">
+    <button class="filter-btn active" data-country="all">전체</button>
+    <button class="filter-btn" data-country="us">미국</button>
+    <button class="filter-btn" data-country="cn">중국</button>
+    <button class="filter-btn" data-country="kr">한국</button>
+  </div>
+
+  <h3 class="section-title">범용 AI 에이전트</h3>
+  <p class="section-sub">일반 사용자 대상, 웹 브라우징·작업 자동화·일상 업무 처리</p>
+  <div class="scroll-wrap">
+  <table>
+    <thead><tr><th>국가</th><th>회사</th><th>에이전트명</th><th>상태</th><th>주요 기능</th></tr></thead>
+    <tbody>
+      <tr data-c="us"><td><span class="flag">🇺🇸</span></td><td class="company">OpenAI</td><td>Operator</td><td><span class="badge badge-agent">Active</span></td><td>웹 브라우징 에이전트<div class="desc">사용자 대신 웹사이트 탐색·주문·예약 수행</div></td></tr>
+      <tr data-c="us"><td><span class="flag">🇺🇸</span></td><td class="company">Google</td><td>Gemini Spark <span class="badge badge-new">NEW</span></td><td><span class="badge badge-agent">Active</span></td><td>개인 비서 에이전트 (2026.05~)<div class="desc">Gmail, Docs, Slides 연동 개인 업무 처리</div></td></tr>
+      <tr data-c="us"><td><span class="flag">🇺🇸</span></td><td class="company">Google</td><td>Project Mariner</td><td><span class="badge badge-deprecated">종료</span></td><td>브라우저 에이전트 (2026.05 종료)<div class="desc">웹 탐색·조작 에이전트 → 기능 Gemini로 통합</div></td></tr>
+      <tr data-c="us"><td><span class="flag">🇺🇸</span></td><td class="company">Google</td><td>Project Astra</td><td><span class="badge badge-agent">Research</span></td><td>멀티모달 AI 비서 (연구 단계)<div class="desc">카메라·음성 실시간 인식, 안경형 디바이스</div></td></tr>
+      <tr data-c="us"><td><span class="flag">🇺🇸</span></td><td class="company">Microsoft</td><td>Copilot Cowork <span class="badge badge-new">NEW</span></td><td><span class="badge badge-agent">Active</span></td><td>장기 업무 에이전트 (2026.06~, 글로벌)<div class="desc">Anthropic 모델 기반, Office 365 연동</div></td></tr>
+      <tr data-c="us"><td><span class="flag">🇺🇸</span></td><td class="company">Microsoft</td><td>Copilot Studio</td><td><span class="badge badge-agent">Active</span></td><td>엔터프라이즈 에이전트 빌더<div class="desc">커스텀 에이전트 생성·배포 플랫폼</div></td></tr>
+      <tr data-c="us"><td><span class="flag">🇺🇸</span></td><td class="company">xAI</td><td>Grok Bot</td><td><span class="badge badge-agent">Active</span></td><td>클라우드 컴퓨터 에이전트<div class="desc">전용 클라우드 VM에서 브라우징·도구 실행</div></td></tr>
+      <tr data-c="us"><td><span class="flag">🇺🇸</span></td><td class="company">Meta</td><td>Muse <span class="badge badge-new">NEW</span></td><td><span class="badge badge-agent">Active</span></td><td>소비자 에이전트 (2026.09~)<div class="desc">모바일 앱 차트 상위, 일상 도우미</div></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 class="section-title">코딩 에이전트</h3>
+  <p class="section-sub">소프트웨어 개발 자동화 · 코드 생성 · 리뷰 · 디버깅</p>
+  <div class="scroll-wrap">
+  <table>
+    <thead><tr><th>국가</th><th>회사</th><th>에이전트명</th><th>상태</th><th>주요 기능</th></tr></thead>
+    <tbody>
+      <tr data-c="us"><td><span class="flag">🇺🇸</span></td><td class="company">OpenAI</td><td>Codex</td><td><span class="badge badge-agent">Active</span></td><td>풀스택 코딩 에이전트<div class="desc">백그라운드 컴퓨터 사용, 병렬 에이전트, 장기 작업 스케줄링</div></td></tr>
+      <tr data-c="us"><td><span class="flag">🇺🇸</span></td><td class="company">Anthropic</td><td>Claude Code</td><td><span class="badge badge-agent">Active</span></td><td>CLI 코딩 에이전트<div class="desc">MCP 프로토콜, 멀티에이전트 워크플로, IDE 통합</div></td></tr>
+      <tr data-c="us"><td><span class="flag">🇺🇸</span></td><td class="company">Google</td><td>Jules</td><td><span class="badge badge-agent">Active</span></td><td>GitHub 연동 코딩 에이전트<div class="desc">PR 작성·리뷰, Gemini 기반</div></td></tr>
+      <tr data-c="us"><td><span class="flag">🇺🇸</span></td><td class="company">GitHub</td><td>Copilot (Agent Mode)</td><td><span class="badge badge-agent">Active</span></td><td>IDE 내장 코딩 에이전트<div class="desc">VS Code·JetBrains 통합, 자율 코드 수정</div></td></tr>
+      <tr data-c="us"><td><span class="flag">🇺🇸</span></td><td class="company">Cursor / Anysphere</td><td>Cursor Agent</td><td><span class="badge badge-agent">Active</span></td><td>AI 네이티브 IDE<div class="desc">코드베이스 전체 이해, 멀티파일 편집</div></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 class="section-title">한국 AI 에이전트</h3>
+  <p class="section-sub">모두의 AI 사업 (2026.12.15 출시) + 각사 자체 에이전트</p>
+  <div class="scroll-wrap">
+  <table>
+    <thead><tr><th>국가</th><th>회사</th><th>에이전트명</th><th>상태</th><th>주요 기능</th></tr></thead>
+    <tbody>
+      <tr data-c="kr" class="highlight"><td><span class="flag">🇰🇷</span></td><td class="company">SK텔레콤</td><td>에이닷올 (A.dot All) <span class="badge badge-gov">모두의AI</span></td><td><span class="badge badge-agent">Active</span></td><td>전화·문자·앱 에이전트<div class="desc">KTX 예매, 공공 증명서, 7개 생활 영역 전문 에이전트</div></td></tr>
+      <tr data-c="kr" class="highlight"><td><span class="flag">🇰🇷</span></td><td class="company">KT</td><td>이음큐브 <span class="badge badge-gov">모두의AI</span></td><td><span class="badge badge-agent">Active</span></td><td>TV·음성 에이전트<div class="desc">지니TV 연동, 업스테이지 Solar 기반</div></td></tr>
+      <tr data-c="kr" class="highlight"><td><span class="flag">🇰🇷</span></td><td class="company">카카오</td><td>톡톡박사 <span class="badge badge-gov">모두의AI</span></td><td><span class="badge badge-agent">Active</span></td><td>카카오톡 AI 에이전트<div class="desc">Kanana 모델 기반, 카톡 내 대화형 서비스</div></td></tr>
+      <tr data-c="kr" class="highlight"><td><span class="flag">🇰🇷</span></td><td class="company">네이버</td><td>쇼핑 AI 에이전트 / 에이전트 N</td><td><span class="badge badge-agent">Active</span></td><td>쇼핑 전과정 AI 처리<div class="desc">검색→추천→비교→구매 원스톱, 네이버 서비스 전반 에이전트화</div></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 class="section-title">중국 AI 에이전트</h3>
+  <div class="scroll-wrap">
+  <table>
+    <thead><tr><th>국가</th><th>회사</th><th>에이전트명</th><th>상태</th><th>주요 기능</th></tr></thead>
+    <tbody>
+      <tr data-c="cn"><td><span class="flag">🇨🇳</span></td><td class="company">Moonshot AI</td><td>Kimi Agent Swarm</td><td><span class="badge badge-agent">Active</span></td><td>멀티에이전트 협업 시스템<div class="desc">최대 100개 하위 에이전트 병렬, 장기 태스크</div></td></tr>
+      <tr data-c="cn"><td><span class="flag">🇨🇳</span></td><td class="company">DeepSeek</td><td>DeepSeek Artifacts</td><td><span class="badge badge-agent">Active</span></td><td>코드·문서 생성 에이전트<div class="desc">저비용 고효율 에이전트 실행</div></td></tr>
+      <tr data-c="cn"><td><span class="flag">🇨🇳</span></td><td class="company">Alibaba</td><td>Tongyi Qianwen Agent</td><td><span class="badge badge-agent">Active</span></td><td>통의천문 비즈니스 에이전트<div class="desc">알리바바 클라우드 연동 엔터프라이즈</div></td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<!-- ============ FRAMEWORKS ============ -->
+<div class="panel" id="frameworks">
+  <h3 class="section-title">AI 에이전트 프레임워크 / 하네스</h3>
+  <p class="section-sub">에이전트를 구축·오케스트레이션하기 위한 개발 도구</p>
+  <div class="scroll-wrap">
+  <table>
+    <thead><tr><th>프레임워크</th><th>제공사</th><th>상태</th><th>특징</th><th>적합 용도</th></tr></thead>
+    <tbody>
+      <tr><td class="company">LangChain / LangGraph</td><td>LangChain Inc.</td><td><span class="badge badge-agent">Active</span></td><td>가장 넓은 통합 생태계<div class="desc">상태 관리, Human-in-the-loop, 체크포인트</div></td><td>프로덕션 에이전트, 복잡한 워크플로</td></tr>
+      <tr><td class="company">CrewAI</td><td>CrewAI Inc.</td><td><span class="badge badge-agent">Active</span></td><td>역할 기반 멀티에이전트<div class="desc">Crews & Flows 구조, 빠른 프로토타이핑</div></td><td>팀 시뮬레이션, 역할 분담 에이전트</td></tr>
+      <tr><td class="company">OpenAI Agents SDK</td><td>OpenAI</td><td><span class="badge badge-agent">Active</span> <span class="badge badge-new">NEW</span></td><td>OpenAI 모델 네이티브 SDK<div class="desc">도구 호출, 핸드오프, 가드레일 내장</div></td><td>OpenAI 생태계 에이전트</td></tr>
+      <tr><td class="company">Claude Agent SDK</td><td>Anthropic</td><td><span class="badge badge-agent">Active</span> <span class="badge badge-new">NEW</span></td><td>Claude 모델 네이티브 SDK<div class="desc">MCP 프로토콜, 서브에이전트 포크</div></td><td>Claude 생태계 에이전트</td></tr>
+      <tr><td class="company">Google ADK</td><td>Google</td><td><span class="badge badge-agent">Active</span></td><td>Gemini 에이전트 개발 키트<div class="desc">Vertex AI 연동, 엔터프라이즈</div></td><td>Google Cloud 에이전트</td></tr>
+      <tr><td class="company">Pydantic AI</td><td>Pydantic</td><td><span class="badge badge-agent">Active</span></td><td>타입 안전 에이전트 프레임워크<div class="desc">Python 타입 시스템 활용, 모델 비의존</div></td><td>타입 안전 에이전트 개발</td></tr>
+      <tr><td class="company">Mastra</td><td>Mastra</td><td><span class="badge badge-agent">Active</span></td><td>TypeScript 에이전트 프레임워크<div class="desc">JS/TS 생태계 네이티브</div></td><td>Node.js 기반 에이전트</td></tr>
+      <tr><td class="company">Strands Agents</td><td>AWS</td><td><span class="badge badge-agent">Active</span></td><td>AWS 에이전트 프레임워크<div class="desc">Bedrock 연동, 엔터프라이즈</div></td><td>AWS 클라우드 에이전트</td></tr>
+      <tr><td class="company">Agno</td><td>Agno</td><td><span class="badge badge-agent">Active</span></td><td>경량 멀티모달 에이전트<div class="desc">빠른 실행, 모델 비의존</div></td><td>경량 에이전트 프로토타입</td></tr>
+      <tr><td class="company">Microsoft Agent Framework</td><td>Microsoft</td><td><span class="badge badge-agent">Active</span></td><td>AutoGen 후속 프레임워크<div class="desc">엔터프라이즈 멀티에이전트</div></td><td>Microsoft 생태계 에이전트</td></tr>
+      <tr><td class="company">AutoGen</td><td>Microsoft</td><td><span class="badge badge-deprecated">유지보수</span></td><td>멀티에이전트 대화 프레임워크<div class="desc">2025.10~ 유지보수 모드, 신규 비권장</div></td><td>레거시 프로젝트만</td></tr>
+      <tr><td class="company">MCP (Model Context Protocol)</td><td>Anthropic</td><td><span class="badge badge-agent">Active</span> <span class="badge badge-open">OPEN</span></td><td>에이전트-도구 연결 표준 프로토콜<div class="desc">2026-07-28 스펙, 주요 AI 기업 채택</div></td><td>도구 통합 표준화</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<!-- ============ 모두의 AI ============ -->
+<div class="panel" id="korea">
+  <div class="highlight-card">
+    <h3>🇰🇷 모두의 AI — 전 국민 무료 AI 에이전트 서비스</h3>
+    <p>과학기술정보통신부 주관으로 2026년 12월 15일 정식 출시. 국산 AI 모델 의무 사용 (독파모 기준 자사 모델 50%+, 타사 국내 모델 30%+). 앱 설치 없이 전화·문자로도 이용 가능한 무료 서비스.</p>
+    <div class="services">
+      <div class="svc"><strong>에이닷올 (SKT)</strong><span>A.X K2 모델 기반<br>전화·문자·앱 AI 비서</span></div>
+      <div class="svc"><strong>이음큐브 (KT)</strong><span>업스테이지 Solar 기반<br>지니TV·음성 AI 비서</span></div>
+      <div class="svc"><strong>톡톡박사 (카카오)</strong><span>Kanana 모델 기반<br>카카오톡 AI 에이전트</span></div>
+    </div>
+  </div>
+
+  <h3 class="section-title">주요 기능</h3>
+  <div class="scroll-wrap">
+  <table>
+    <thead><tr><th>기능</th><th>설명</th><th>예시</th></tr></thead>
+    <tbody>
+      <tr><td class="company">생활 에이전트</td><td>7개 생활 영역 전문 에이전트 연결</td><td>부동산·금융·교육·복지·건강·교통·행정</td></tr>
+      <tr><td class="company">업무 대행</td><td>질문 응답을 넘어 실제 업무 처리</td><td>KTX 예매, 공공 증명서 발급, 민원 접수</td></tr>
+      <tr><td class="company">다채널 접근</td><td>앱 설치 없이 사용 가능</td><td>전화, 문자, 카카오톡, TV(KT 지니TV)</td></tr>
+      <tr><td class="company">무료·무제한</td><td>이용 비용 및 한도 제한 없음</td><td>누구나 무료로 무제한 사용</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 class="section-title">컨소시엄 구성</h3>
+  <div class="scroll-wrap">
+  <table>
+    <thead><tr><th>주관사</th><th>서비스명</th><th>기반 모델</th><th>컨소시엄 참여사</th></tr></thead>
+    <tbody>
+      <tr class="highlight"><td class="company">SK텔레콤</td><td>에이닷올</td><td>A.X K2</td><td>SKT 자체 컨소시엄</td></tr>
+      <tr class="highlight"><td class="company">KT</td><td>이음큐브</td><td>Solar (업스테이지)</td><td>업스테이지, 모티프테크놀로지스 등</td></tr>
+      <tr class="highlight"><td class="company">카카오</td><td>톡톡박사</td><td>Kanana</td><td>LG유플러스, LG AI연구원, 루닛, 퓨리오사AI 등</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+</div>
+
+<script>
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.tab).classList.add('active');
+  });
+});
+document.querySelectorAll('.filter-bar').forEach(bar=>{
+  bar.querySelectorAll('.filter-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      bar.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const c=btn.dataset.country;
+      const panel=bar.closest('.panel');
+      panel.querySelectorAll('tbody tr[data-c]').forEach(row=>{
+        if(c==='all'){row.style.display='';}
+        else if(c==='other'){row.style.display=['us','cn','kr','fr'].includes(row.dataset.c)?'none':'';}
+        else{row.style.display=row.dataset.c===c?'':'none';}
+      });
+    });
+  });
+});
+addEventListener("claude:export",e=>{
+  const rows=[];
+  document.querySelectorAll('table tbody tr').forEach(tr=>{
+    const cells=[...tr.querySelectorAll('td')];
+    if(cells.length>=4)rows.push({"내용":cells.map(c=>c.textContent.trim()).join(' | ')});
+  });
+  e.detail.setRows("table",rows);
+});
+</script>
+</body>
+</html>
