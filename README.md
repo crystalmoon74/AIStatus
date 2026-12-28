@@ -8,7 +8,9 @@
 
 ## 📊 인터랙티브 대시보드
 
-[AI Agent & Model Landscape 2026 — 아티팩트 보기](https://claude.ai/artifact/UuKttahMW2tpGHyukX3hni)
+🌐 **GitHub Pages**: [https://crystalmoon74.github.io/AIStatus/](https://crystalmoon74.github.io/AIStatus/)
+
+📎 **아티팩트**: [AI Agent & Model Landscape 2026 — 아티팩트 보기](https://claude.ai/artifact/UuKttahMW2tpGHyukX3hni)
 
 ---
 
@@ -21,6 +23,7 @@
 | **OpenAI** | GPT-6.3 Astra 🆕 | LLM | 최신 플래그십 (2026.12.11), GPT-6 Astra 계열 (Sol·Luna 변형) |
 | **OpenAI** | o3 / o4-mini | Reasoning | 추론 특화 (수학·과학·코딩) |
 | **Anthropic** | Mythos 5.2 / Fable 5.2 🆕 | LLM | 최고 성능 (2026.11.09), Mythos: 사이버보안, Fable: 창의적 작업 |
+| **Anthropic** | Opus 5.6 / Sonnet 5.6 🆕 | LLM | 코딩·분석·시각 작업 강화 (2026.12.21), Opus 5.6: 복잡 코딩·지식 / Sonnet 5.6: 보고서·리뷰·버그 수정 |
 | **Anthropic** | Opus 5.5 / Opus 4.6 | LLM | 코딩·지식 작업 추천, Opus 5.5: 일상 최적화 / 4.6: 에이전트 특화 |
 | **Anthropic** | Sonnet 5.5 / Haiku 5.5 | LLM | 성능-비용 균형 (2026.09) / 경량 고속 (2026.10) |
 | **Google** | Gemini 3.5 Pro / Flash 🆕 | LLM | 2026.05 I/O 발표, Flash가 Gemini 앱 기본 모델 |
@@ -74,9 +77,11 @@
 | **OpenAI** | 🇺🇸 | Dots 🆕 | 2026.09 | GPT-6.3 Astra | 상시 작동, 전용 클라우드 VM, 4,000+ 앱 연동, 아바타 커스텀 |
 | **Anthropic** | 🇺🇸 | Claude Duet 🆕 | 2026.10 | Claude Opus 5.5 | 프로페셔널 AI 비서 (연구 프리뷰), 선제적 작업 준비, 행동 전 승인 |
 | **Google** | 🇺🇸 | Gemini Spark 🆕 | 2026.05 | Gemini 3.5 | Google Workspace 연동 (Gmail·Docs·Slides 자동 처리) |
+| **Google** | 🇺🇸 | Gemini 에이전트 🆕 | 2026.12 | Gemini | Gemini 앱 내 선제적 개인 에이전트, 미국·캐나다·호주·한국 무료 출시 |
 | **Microsoft** | 🇺🇸 | Copilot Cowork 🆕 | 2026.06 | Claude (Anthropic) | 장기 업무 에이전트, Office 365 연동, 엔터프라이즈 |
 | **SpaceXAI** | 🇺🇸 | Grok Bot | 2026 | Grok 4.7 | 전용 클라우드 VM, 브라우징·도구 실행, X 데이터 연동 |
 | **Pickle Inc.** | 🇰🇷 | 피클 (Pickle) 🆕 | 2026.10 | - | 전화 대행·예약·주문, 11월 54만 DL (19배 성장) |
+| **네이버** | 🇰🇷 | 버드 (Bird) 🆕 | 2026.12 | - | 개인형 AI 에이전트 앱 (2026.12.16), 쇼핑·예약·지도 연동, 브라우저 대행 |
 | **SKT/KT/카카오** | 🇰🇷 | 모두의 AI 🆕 | 2026.12 | 국산 모델 | 전 국민 무료, 전화·문자·카톡·TV, 7개 생활영역 |
 
 ---
