@@ -27,6 +27,7 @@
 | **Anthropic** | Opus 5.5 / Opus 4.6 | LLM | 코딩·지식 작업 추천, Opus 5.5: 일상 최적화 / 4.6: 에이전트 특화 |
 | **Anthropic** | Sonnet 5.5 / Haiku 5.5 | LLM | 성능-비용 균형 (2026.09) / 경량 고속 (2026.10) |
 | **Google** | Gemini 3.5 Pro / Flash 🆕 | LLM | 2026.05 I/O 발표, Flash가 Gemini 앱 기본 모델 |
+| **Google** | Gemini 4 Argon / Carbon / Neon / Hydrogen 🆕 | LLM | 차세대 프론티어 패밀리 (2026.09~11), Argon: 코딩·보안 / Carbon: 심층 분석 / Neon: 고속 코딩 / Hydrogen: 범용, 100만 토큰 |
 | **SpaceXAI** | Grok 4.7 🆕 | LLM | 최신 플래그십 (2026.09.21), xAI→SpaceXAI 사명 변경 |
 | **Meta** | Llama 4 Scout / Maverick 🔓 | LLM | 오픈웨이트, MoE 아키텍처 |
 | **Meta** | Muse Glimmer 🔓🆕 | LLM | 오픈웨이트 (2026.08.10), 비Llama 계열 신규 모델 |
@@ -82,6 +83,7 @@
 | **SpaceXAI** | 🇺🇸 | Grok Bot | 2026 | Grok 4.7 | 전용 클라우드 VM, 브라우징·도구 실행, X 데이터 연동 |
 | **Pickle Inc.** | 🇰🇷 | 피클 (Pickle) 🆕 | 2026.10 | - | 전화 대행·예약·주문, 11월 54만 DL (19배 성장) |
 | **네이버** | 🇰🇷 | 버드 (Bird) 🆕 | 2026.12 | - | 개인형 AI 에이전트 앱 (2026.12.16), 쇼핑·예약·지도 연동, 브라우저 대행 |
+| **카카오** | 🇰🇷 | 하츠 (Hearts) 🆕 | 2026.12 | Kanana | 카카오톡 AI 개인비서 (12.29 CBT), 메시지 요약·답장·일정·송금, 2027 1Q 정식 출시 예정 |
 | **SKT/KT/카카오** | 🇰🇷 | 모두의 AI 🆕 | 2026.12 | 국산 모델 | 전 국민 무료, 전화·문자·카톡·TV, 7개 생활영역 |
 
 ---
