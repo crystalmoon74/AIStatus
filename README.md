@@ -28,7 +28,8 @@
 | **Anthropic** | Sonnet 5.5 / Haiku 5.5 | LLM | 성능-비용 균형 (2026.09) / 경량 고속 (2026.10) |
 | **Google** | Gemini 3.5 Pro / Flash 🆕 | LLM | 2026.05 I/O 발표, Flash가 Gemini 앱 기본 모델 |
 | **Google** | Gemini 4 Argon / Carbon / Neon / Hydrogen 🆕 | LLM | 차세대 프론티어 패밀리 (2026.09~11), Argon: 코딩·보안 / Carbon: 심층 분석 / Neon: 고속 코딩 / Hydrogen: 범용, 100만 토큰 |
-| **SpaceXAI** | Grok 4.7 🆕 | LLM | 최신 플래그십 (2026.09.21), xAI→SpaceXAI 사명 변경 |
+| **SpaceXAI** | Grok 5 Beta 🆕 | LLM | 1.8T 프론티어 (2026.12.31 베타), 576K 토큰, Ultra 구독자·초청 테스터 |
+| **SpaceXAI** | Grok 4.7 | LLM | 이전 플래그십 (2026.09.21), xAI→SpaceXAI 사명 변경 |
 | **Meta** | Llama 4 Scout / Maverick 🔓 | LLM | 오픈웨이트, MoE 아키텍처 |
 | **Meta** | Muse Glimmer 🔓🆕 | LLM | 오픈웨이트 (2026.08.10), 비Llama 계열 신규 모델 |
 | **Amazon** | Nova 2.5 Sonic 🆕 | LLM | 최신 (2026.10.05), Nova Canvas/Reel은 2026.09 EOL |
@@ -38,6 +39,7 @@
 
 | 회사 | 모델명 | 유형 | 특징 |
 |------|--------|------|------|
+| **Alibaba** | Qwen-Audio-4 🆕 | Audio | 음성 AI 패밀리 (2026.12.30), Live/TTS(153언어)/ASR(138언어), Voice Arena 1위 |
 | **DeepSeek** | V4.1-Flash 🔓🆕 | LLM | 최신 (2026.12.14), V4 Pro 포함, 고효율 추론, 초저가 API |
 | **Alibaba** | Qwen4-Max 🆕 | LLM | 최신 플래그십 (2026.11.16), 텍스트·이미지·비디오, 복잡 추론 |
 | **Alibaba** | Qwen 3.8-Max 🔓 | LLM | 2.4조 파라미터 (2026.07), 오픈웨이트 최대 생태계 |
